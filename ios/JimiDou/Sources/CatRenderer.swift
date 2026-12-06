@@ -305,7 +305,7 @@ final class CatRenderer {
         } else if skin == .cyberNeon {
             pal.body = 0xFF1A243B; pal.patch = 0xFF38D9E8; pal.second = 0xFFFF3DF0; pal.eye = 0xFFFF3DF0
         } else if skin == .bandageWar {
-            pal.body = GraphicsHelpers.blendARGB(pal.body, 0xFF4A3C38, ratio: 0.18)
+            pal.body = blendARGB(pal.body, 0xFF4A3C38, ratio: 0.18)
         }
         return pal
     }
