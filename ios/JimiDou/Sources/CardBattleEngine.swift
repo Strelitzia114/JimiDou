@@ -45,6 +45,8 @@ final class CardSideState {
         case .blackCat: maxHp = 210; maxMana = 5; shield = 0; energy = 25
         case .calicoCat: maxHp = 260; maxMana = 4; shield = 0; energy = 20
         case .maodieOrange: maxHp = 300; maxMana = 4; shield = 10; energy = 20
+        case .russianBlue: maxHp = 240; maxMana = 4; shield = 0; energy = 25
+        case .ragdoll: maxHp = 260; maxMana = 4; shield = 5; energy = 20
         case .cougarBoss: maxHp = 280; maxMana = 4; shield = 0; energy = 25
         }
         hp = maxHp

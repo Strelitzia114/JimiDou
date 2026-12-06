@@ -305,7 +305,7 @@ final class CatRenderer {
         } else if skin == .cyberNeon {
             pal.body = 0xFF1A243B; pal.patch = 0xFF38D9E8; pal.second = 0xFFFF3DF0; pal.eye = 0xFFFF3DF0
         } else if skin == .bandageWar {
-            pal.body = blendColor(pal.body, 0xFF4A3C38, ratio: 0.18)
+            pal.body = GraphicsHelpers.blendARGB(pal.body, 0xFF4A3C38, ratio: 0.18)
         }
         return pal
     }
@@ -546,7 +546,7 @@ final class CatRenderer {
         }
 
         let headRect = CGRect(x: hx - headR * 1.06, y: hy - headR * 0.94, width: headR * 2.12, height: headR * 1.84)
-        c.setFillColor(cgColor(bodyColor))
+        c.setFillColor(cgColor(cols.body))
         c.fillEllipse(in: headRect)
         c.setStrokeColor(cgColor(cat.towerSkin == .cyberNeon ? 0xFF38D9E8 : 0xFF1B1920))
         c.setLineWidth(u * 0.032)

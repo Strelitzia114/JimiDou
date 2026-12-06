@@ -128,6 +128,8 @@ struct CardDef {
         case .blackCat: return .sigBlackShadow
         case .calicoCat: return .sigCalicoBargain
         case .maodieOrange: return .sigOrangeWeight
+        case .russianBlue: return .sigTabbyRush
+        case .ragdoll: return .sigCalicoBargain
         case .cougarBoss: return .sigCougarRoar
         }
     }
@@ -139,6 +141,8 @@ struct CardDef {
         case .blackCat: return "黑猫被动：猫粮上限5 · 开局抽6牌 · 防御+5盾"
         case .calicoCat: return "三花被动：盾/回血+35% · 回血反伤敌方50%"
         case .maodieOrange: return "橘猫被动：300血 · 开局10盾 · 每回合+8盾"
+        case .russianBlue: return "小海被动：高频连击与陷阱 · 回能+25%"
+        case .ragdoll: return "吕布被动：高贵护盾 · 攻守兼备"
         case .cougarBoss: return "美洲狮被动：撼地/怒吼+8伤 · 60%血以下+35%攻"
         }
     }
@@ -160,6 +164,10 @@ struct CardDef {
             deck.append(contentsOf: [of(.hissGuard), of(.lickHeal), of(.perfectSub), of(.clawCombo)])
         case .maodieOrange:
             deck.append(contentsOf: [of(.hissGuard), of(.hissGuard), of(.earthSlam), of(.perfectSub)])
+        case .russianBlue:
+            deck.append(contentsOf: [of(.clawCombo), of(.agileRoll), of(.laowuShout), of(.catnipCharge)])
+        case .ragdoll:
+            deck.append(contentsOf: [of(.hissGuard), of(.earthSlam), of(.clawCombo), of(.lickHeal)])
         case .cougarBoss:
             deck.append(contentsOf: [of(.earthSlam), of(.laowuShout), of(.screenKick), of(.clawCombo)])
         }

@@ -186,21 +186,21 @@ final class GameView: UIView, LanMatchManagerListener, CatAiActions, CardBattleL
         let target: CatFighter = byLocal ? enemy : p1
         let tag = card.animTag
         let dir: Float = byLocal ? 1 : -1
-        let footT = CatRenderer.laneToScreenY(target.y, h: h)
-        let footA = CatRenderer.laneToScreenY(actor.y, h: h)
-        let tx = CGFloat(target.x) * w
-        let ty = footT - CGFloat(u) * 0.9
-        let ax = CGFloat(actor.x) * w
-        let ay = footA - CGFloat(u) * 0.9
+        let footT = Float(CatRenderer.laneToScreenY(target.y, h: h))
+        let footA = Float(CatRenderer.laneToScreenY(actor.y, h: h))
+        let tx = Float(CGFloat(target.x) * w)
+        let ty = footT - u * 0.9
+        let ax = Float(CGFloat(actor.x) * w)
+        let ay = footA - u * 0.9
 
         if tag == "MELEE" {
             actor.x = target.x - dir * 0.13
             actor.triggerMelee()
             audio.playHitLight()
             slashes.append(CatRenderer.SlashEffect(x: tx, y: ty, angleDeg: -25, scale: 1.45, color: isCrit ? HudRenderer.colAmber : HudRenderer.colParchment, facingRight: actor.facingRight))
-            slashes.append(CatRenderer.SlashEffect(x: tx, y: ty + CGFloat(u) * 0.1, angleDeg: 22, scale: 1.30, color: HudRenderer.colAmber, facingRight: actor.facingRight))
-            slashes.append(CatRenderer.SlashEffect(x: tx, y: ty - CGFloat(u) * 0.15, angleDeg: -55, scale: 1.15, color: HudRenderer.colCyan, facingRight: actor.facingRight))
-            shocks.append(CatRenderer.Shockwave(x: tx, y: ty, maxRadius: CGFloat(u) * 1.4, color: isCrit ? HudRenderer.colAmber : HudRenderer.colParchment))
+            slashes.append(CatRenderer.SlashEffect(x: tx, y: ty + u * 0.1, angleDeg: 22, scale: 1.30, color: HudRenderer.colAmber, facingRight: actor.facingRight))
+            slashes.append(CatRenderer.SlashEffect(x: tx, y: ty - u * 0.15, angleDeg: -55, scale: 1.15, color: HudRenderer.colCyan, facingRight: actor.facingRight))
+            shocks.append(CatRenderer.Shockwave(x: tx, y: ty, maxRadius: u * 1.4, color: isCrit ? HudRenderer.colAmber : HudRenderer.colParchment))
             hitStopTimer = 0.065; zoomPunch = 0.045; speedlineTimer = 0.18
         } else if tag == "AIR" {
             actor.x = (actor.x + target.x) * 0.5
@@ -209,16 +209,16 @@ final class GameView: UIView, LanMatchManagerListener, CatAiActions, CardBattleL
             audio.playDash()
             slashes.append(CatRenderer.SlashEffect(x: tx, y: ty, angleDeg: -38, scale: 1.55, color: HudRenderer.colCyan, facingRight: actor.facingRight))
             slashes.append(CatRenderer.SlashEffect(x: tx, y: ty, angleDeg: 35, scale: 1.25, color: HudRenderer.colAmber, facingRight: actor.facingRight))
-            shocks.append(CatRenderer.Shockwave(x: tx, y: ty, maxRadius: CGFloat(u) * 1.8, color: HudRenderer.colCyan))
+            shocks.append(CatRenderer.Shockwave(x: tx, y: ty, maxRadius: u * 1.8, color: HudRenderer.colCyan))
             zoomPunch = 0.045; speedlineTimer = 0.22
         } else if tag == "SLAM" {
             actor.x = target.x - dir * 0.14
             actor.triggerSlam()
             audio.playSlamVoice(pitchMult: actor.pitchMult)
             audio.playGroundSlamImpact(power: 1.0)
-            shocks.append(CatRenderer.Shockwave(x: tx, y: footT, maxRadius: CGFloat(u) * 3.1, color: HudRenderer.colAmber))
-            shocks.append(CatRenderer.Shockwave(x: tx, y: footT, maxRadius: CGFloat(u) * 2.1, color: HudRenderer.colVermilion))
-            cracks.append(CatRenderer.GroundCrack(x: tx, y: footT, length: CGFloat(u) * 2.2))
+            shocks.append(CatRenderer.Shockwave(x: tx, y: footT, maxRadius: u * 3.1, color: HudRenderer.colAmber))
+            shocks.append(CatRenderer.Shockwave(x: tx, y: footT, maxRadius: u * 2.1, color: HudRenderer.colVermilion))
+            cracks.append(CatRenderer.GroundCrack(x: tx, y: footT, width: u * 2.2))
             hitStopTimer = 0.095; zoomPunch = 0.070
             impactFlashTimer = 0.10; impactFlashColor = 0xFFFFB030
             shakeTimer = 0.32; shakeIntensity = u * 0.16
@@ -226,31 +226,31 @@ final class GameView: UIView, LanMatchManagerListener, CatAiActions, CardBattleL
             actor.state = .laowuShout; actor.stateTimer = 0.48
             audio.playLaoWu(pitchMult: actor.pitchMult, power: 0.78)
             let wave = CatRenderer.SonicWave(
-                x: ax + CGFloat(dir * u * 0.65), laneY: actor.y, y: footA - CGFloat(u) * 0.82,
-                vx: CGFloat(dir) * w * 0.95, power: 0.85, fromP1: byLocal,
-                color: byLocal ? HudRenderer.colAmber : HudRenderer.colVermilion, label: "老——吴——！！", isBig: true
+                x: ax + dir * u * 0.65, laneY: actor.y, screenY: footA - u * 0.82,
+                vx: dir * Float(w) * 0.95, power: 0.85, fromLeft: byLocal,
+                color: byLocal ? HudRenderer.colAmber : HudRenderer.colVermilion, label: "老——吴——！！", piercing: true
             )
-            wave.radius *= CGFloat(actor.sonicScaleMult) * 1.2
+            wave.radius *= actor.sonicScaleMult * 1.2
             waves.append(wave)
-            shocks.append(CatRenderer.Shockwave(x: ax, y: footA - CGFloat(u) * 0.7, maxRadius: CGFloat(u) * 2.2, color: HudRenderer.colAmber))
+            shocks.append(CatRenderer.Shockwave(x: ax, y: footA - u * 0.7, maxRadius: u * 2.2, color: HudRenderer.colAmber))
             speedlineTimer = 0.22
             shakeTimer = 0.20; shakeIntensity = u * 0.11
         } else if tag == "CHARGE" || tag == "GAZE" {
             actor.startChargeLaoWu()
             audio.playLaoWu(pitchMult: actor.pitchMult, power: 0.40)
-            shocks.append(CatRenderer.Shockwave(x: ax, y: footA, maxRadius: CGFloat(u) * 1.8, color: HudRenderer.colAmber))
+            shocks.append(CatRenderer.Shockwave(x: ax, y: footA, maxRadius: u * 1.8, color: HudRenderer.colAmber))
         } else if tag == "HISS" {
             actor.state = .hissGuard; actor.stateTimer = 0.42
             audio.playHissVoice(pitchMult: actor.pitchMult)
-            shocks.append(CatRenderer.Shockwave(x: ax, y: footA, maxRadius: CGFloat(u) * 2.2, color: HudRenderer.colCyan))
+            shocks.append(CatRenderer.Shockwave(x: ax, y: footA, maxRadius: u * 2.2, color: HudRenderer.colCyan))
         } else if tag == "SUB" || tag == "ROLL" {
             actor.triggerRoll(dirX: dir, dirY: 0)
             audio.playDash()
-            shocks.append(CatRenderer.Shockwave(x: ax, y: footA, maxRadius: CGFloat(u) * 1.9, color: HudRenderer.colCyan))
+            shocks.append(CatRenderer.Shockwave(x: ax, y: footA, maxRadius: u * 1.9, color: HudRenderer.colCyan))
         } else if tag == "HEAL" {
             audio.playChewVoice(pitchMult: actor.pitchMult)
-            spawnSparks(x: ax, y: footA - CGFloat(u) * 0.6, count: 20, color: HudRenderer.colEmerald, u: u)
-            shocks.append(CatRenderer.Shockwave(x: ax, y: footA, maxRadius: CGFloat(u) * 2.1, color: HudRenderer.colEmerald))
+            spawnSparks(x: ax, y: footA - u * 0.6, count: 20, color: HudRenderer.colEmerald, u: u)
+            shocks.append(CatRenderer.Shockwave(x: ax, y: footA, maxRadius: u * 2.1, color: HudRenderer.colEmerald))
         } else if tag == "ULT" {
             actor.x = target.x - dir * 0.12
             actor.triggerUltimate()
@@ -259,9 +259,9 @@ final class GameView: UIView, LanMatchManagerListener, CatAiActions, CardBattleL
             superDim = 0.95; zoomPunch = 0.12; hitStopTimer = 0.16; slowMoTimer = 0.45
             speedlineTimer = 0.55; impactFlashTimer = 0.22; impactFlashColor = 0xFFFFD84D
             cardUltBarrageTimer = 0.75; cardUltBarrageStep = 0; cardUltByLocal = byLocal
-            shocks.append(CatRenderer.Shockwave(x: tx, y: footT, maxRadius: CGFloat(u) * 3.8, color: HudRenderer.colAmber))
-            shocks.append(CatRenderer.Shockwave(x: tx, y: footT, maxRadius: CGFloat(u) * 2.8, color: HudRenderer.colCyan))
-            cracks.append(CatRenderer.GroundCrack(x: tx, y: footT, length: CGFloat(u) * 2.6))
+            shocks.append(CatRenderer.Shockwave(x: tx, y: footT, maxRadius: u * 3.8, color: HudRenderer.colAmber))
+            shocks.append(CatRenderer.Shockwave(x: tx, y: footT, maxRadius: u * 2.8, color: HudRenderer.colCyan))
+            cracks.append(CatRenderer.GroundCrack(x: tx, y: footT, width: u * 2.6))
             slashes.append(CatRenderer.SlashEffect(x: tx, y: ty, angleDeg: -40, scale: 1.85, color: HudRenderer.colAmber, facingRight: actor.facingRight))
             slashes.append(CatRenderer.SlashEffect(x: tx, y: ty, angleDeg: 35, scale: 1.75, color: HudRenderer.colCyan, facingRight: actor.facingRight))
             shakeTimer = 0.45; shakeIntensity = u * 0.22
@@ -271,24 +271,24 @@ final class GameView: UIView, LanMatchManagerListener, CatAiActions, CardBattleL
             impactFlashTimer = max(impactFlashTimer, 0.14)
             impactFlashColor = 0xFFFFD84D
             speedlineTimer = max(speedlineTimer, 0.28)
-            shocks.append(CatRenderer.Shockwave(x: tx, y: ty, maxRadius: CGFloat(u) * 2.7, color: HudRenderer.colAmber))
-            bubbles.append(CatRenderer.FloatingBubble(x: tx, y: ty - CGFloat(u) * 0.95, text: cName, bg: 0xE83B1F09, fg: HudRenderer.colAmber, scale: 1.15))
+            shocks.append(CatRenderer.Shockwave(x: tx, y: ty, maxRadius: u * 2.7, color: HudRenderer.colAmber))
+            bubbles.append(CatRenderer.FloatingBubble(x: tx, y: ty - u * 0.95, text: cName, bgColor: 0xE83B1F09, textColor: HudRenderer.colAmber, scale: 1.15))
         }
         if dmgToTarget > 0 {
             target.takeHit(dmg: 0, knockVx: byLocal ? 0.12 : -0.12, knockVz: 0.05, heavy: isCrit || dmgToTarget >= 24)
             spawnSparks(x: tx, y: ty, count: isCrit ? 22 : 12, color: isCrit ? HudRenderer.colAmber : HudRenderer.colVermilion, u: u)
             let txt = "\(isCrit ? "暴击 -" : "-")\(dmgToTarget)"
-            bubbles.append(CatRenderer.FloatingBubble(x: tx, y: ty - CGFloat(u) * 0.2, text: txt, bg: 0xCC2A1014, fg: isCrit ? HudRenderer.colAmber : HudRenderer.colParchment, scale: isCrit ? 1.15 : 1.0))
+            bubbles.append(CatRenderer.FloatingBubble(x: tx, y: ty - u * 0.2, text: txt, bgColor: 0xCC2A1014, textColor: isCrit ? HudRenderer.colAmber : HudRenderer.colParchment, scale: isCrit ? 1.15 : 1.0))
         }
         if shieldGain > 0 {
-            bubbles.append(CatRenderer.FloatingBubble(x: ax, y: ay - CGFloat(u) * 0.3, text: "护盾 +\(shieldGain)", bg: 0xCC102530, fg: HudRenderer.colCyan, scale: 0.9))
+            bubbles.append(CatRenderer.FloatingBubble(x: ax, y: ay - u * 0.3, text: "护盾 +\(shieldGain)", bgColor: 0xCC102530, textColor: HudRenderer.colCyan, scale: 0.9))
         }
         if healGain > 0 {
-            bubbles.append(CatRenderer.FloatingBubble(x: ax, y: ay - CGFloat(u) * 0.5, text: "回复 +\(healGain)", bg: 0xCC10301C, fg: HudRenderer.colEmerald, scale: 0.9))
+            bubbles.append(CatRenderer.FloatingBubble(x: ax, y: ay - u * 0.5, text: "回复 +\(healGain)", bgColor: 0xCC10301C, textColor: HudRenderer.colEmerald, scale: 0.9))
         }
         if subTriggered {
             spawnSparks(x: tx, y: ty, count: 14, color: HudRenderer.colCyan, u: u)
-            bubbles.append(CatRenderer.FloatingBubble(x: tx, y: ty - CGFloat(u) * 0.55, text: "完美替身! 反伤\(counterDmg)", bg: 0xCC162836, fg: HudRenderer.colCyan, scale: 1.0))
+            bubbles.append(CatRenderer.FloatingBubble(x: tx, y: ty - u * 0.55, text: "完美替身! 反伤\(counterDmg)", bgColor: 0xCC162836, textColor: HudRenderer.colCyan, scale: 1.0))
         }
     }
 
@@ -357,18 +357,16 @@ final class GameView: UIView, LanMatchManagerListener, CatAiActions, CardBattleL
             towerDualBossPending = (tower.tormentLevel >= 6 && tower.floor % 2 == 0)
             if let rule = tower.dailyRule {
                 switch rule {
-                case .oneHit:
-                    self.p1.maxAura = 1; self.p1.aura = 1; self.p1.trailAura = 1; self.p1.shieldCharges = 2; self.p1.rollCdMax *= 0.5
+                case .oneHitAshura:
                     self.enemy.maxAura = 1; self.enemy.aura = 1; self.enemy.trailAura = 1; self.enemy.shieldCharges = 2
-                case .bassCannon:
-                    self.p1.towerEnergyMult *= 3.0; self.enemy.towerEnergyMult *= 3.0
+                case .autoSubwoofer:
+                    self.enemy.towerEnergyMult *= 4.0
                 case .giantArena:
-                    self.p1.towerScaleMult *= 1.8; self.enemy.towerScaleMult *= 1.8
-                    self.p1.gravityMult *= 1.35; self.enemy.gravityMult *= 1.35
-                case .moonwalk:
-                    self.p1.gravityMult *= 0.4; self.enemy.gravityMult *= 0.4
+                    self.enemy.towerScaleMult *= 1.80; self.enemy.gravityMult = 1.45
+                case .moonWalk:
+                    self.enemy.gravityMult = 0.40
                 case .minimalist:
-                    self.p1.towerDmgMult *= 3.0; self.enemy.towerDmgMult *= 3.0
+                    self.enemy.towerDmgMult *= 3.0
                 }
             }
         }
@@ -614,18 +612,18 @@ final class GameView: UIView, LanMatchManagerListener, CatAiActions, CardBattleL
             let step = min(5, Int(elapsed / 0.13) + 1)
             while cardUltBarrageStep < step {
                 cardUltBarrageStep += 1
-                let targ = cardUltByLocal ? enemy : p1
-                let btx = CGFloat(targ.x) * w + CGFloat.random(in: -0.3...0.3) * CGFloat(u)
-                let bty = CatRenderer.laneToScreenY(targ.y, h: h) - CGFloat(u) * 0.9 + CGFloat.random(in: -0.25...0.25) * CGFloat(u)
+                let targ: CatFighter = cardUltByLocal ? enemy : p1
+                let btx = Float(CGFloat(targ.x) * w) + Float.random(in: -0.3...0.3) * u
+                let bty = Float(CatRenderer.laneToScreenY(targ.y, h: h)) - u * 0.9 + Float.random(in: -0.25...0.25) * u
                 slashes.append(CatRenderer.SlashEffect(x: btx, y: bty, angleDeg: Float((cardUltBarrageStep * 42) % 180 - 90), scale: 1.85,
                                                        color: cardUltBarrageStep % 2 == 0 ? HudRenderer.colAmber : HudRenderer.colCyan, facingRight: !cardUltByLocal))
-                shocks.append(CatRenderer.Shockwave(x: btx, y: bty, maxRadius: CGFloat(u) * CGFloat(2.2 + Float(cardUltBarrageStep) * 0.35),
+                shocks.append(CatRenderer.Shockwave(x: btx, y: bty, maxRadius: u * (2.2 + Float(cardUltBarrageStep) * 0.35),
                                                     color: cardUltBarrageStep % 2 == 0 ? HudRenderer.colAmber : HudRenderer.colCyan))
                 spawnSparks(x: btx, y: bty, count: 14, color: HudRenderer.colAmber, u: u)
                 audio.playHitHeavy()
                 shakeTimer = 0.16; shakeIntensity = u * 0.14
                 if cardUltBarrageStep == 5 {
-                    cracks.append(CatRenderer.GroundCrack(x: CGFloat(targ.x) * w, y: CatRenderer.laneToScreenY(targ.y, h: h), length: CGFloat(u) * 2.8))
+                    cracks.append(CatRenderer.GroundCrack(x: Float(CGFloat(targ.x) * w), y: Float(CatRenderer.laneToScreenY(targ.y, h: h)), width: u * 2.8))
                     impactFlashTimer = 0.20; impactFlashColor = 0xFFFFD84D
                 }
             }
@@ -720,7 +718,7 @@ final class GameView: UIView, LanMatchManagerListener, CatAiActions, CardBattleL
         if mode == .arcade1P {
             aiController.updateArcadeAi(dt: effDt, stageIndex: stageIndex, w: Float(w), enemy: enemy, p1: p1, waves: waves, enemyHealCd: enemyHealCd, actions: self)
         } else if mode == .tower {
-            aiController.updateTowerBossAi(dt: effDt, floor: tower.floor, w: Float(w), enemy: enemy, p1: p1, waves: waves, enemyHealCd: enemyHealCd, actions: self)
+            aiController.updateTowerBossAi(dt: effDt, floor: tower.floor, w: w, enemy: enemy, p1: p1, waves: waves, enemyHealCd: enemyHealCd, actions: self)
         } else if mode == .lanHost {
             enemy.setMoveInput(remoteMoveX, remoteMoveY)
         } else {
@@ -790,7 +788,7 @@ final class GameView: UIView, LanMatchManagerListener, CatAiActions, CardBattleL
                     let earned = meta.settleTowerRun(reachedFloor: tower.floor, bossesDefeated: tower.bossesDefeated,
                                                      maxCombo: tower.maxComboThisRun, hpRatio: 0,
                                                      isDaily: tower.isDailyMode, elapsedSec: towerElapsedSec)
-                    tower.earnedFish = earned
+                    tower.lastFishEarned = earned
                     screen = .towerNewspaper
                 }
             }
@@ -1235,7 +1233,7 @@ final class GameView: UIView, LanMatchManagerListener, CatAiActions, CardBattleL
                     poopMines.remove(at: i)
                     let tx = target.x * Float(w), ty = Float(CatRenderer.laneToScreenY(target.y, h: h))
                     applyCombatHit(atk: attacker, def: target, isP1Attacker: m.fromLeft, dmg: 14, knockVx: 0, knockVz: 0.24, heavy: true, isSlash: false, w: w, h: h, u: u)
-                    target.hitstunTimer = max(target.hitstunTimer, 1.5)
+                    target.stateTimer = min(target.stateTimer, -1.24)
                     spawnBubble(x: tx, y: ty - u * 1.4, text: "踩到猫屎滑倒！1.5s", bg: HudRenderer.colVermilion, fg: HudRenderer.colParchment, scale: 1.0)
                     continue
                 }
@@ -1638,20 +1636,23 @@ final class GameView: UIView, LanMatchManagerListener, CatAiActions, CardBattleL
             }
 
             if screen == .towerBlessing {
-                if tower.blessingRefreshRemain > 0 && btnBlessingRefresh.contains(pt) {
-                    tower.blessingRefreshRemain -= 1
+                if tower.blessingsRefreshLeft > 0 && btnBlessingRefresh.contains(pt) {
+                    tower.blessingsRefreshLeft -= 1
                     tower.rollBlessingChoices()
                     audio.playDash()
                     continue
                 }
-                for i in 0..<min(3, tower.blessingChoices.count) {
+                for i in 0..<min(3, tower.currentChoices.count) {
                     if blessingRects[i].contains(pt) {
-                        let relic = tower.blessingChoices[i]
+                        let relic = tower.currentChoices[i]
                         let newAwaken = tower.addRelic(relic, player: p1)
                         if newAwaken, let tag = tower.awakenedTag {
-                            meta.recordAwakening(tag: tag.title)
+                            meta.unlockedAwakenings.insert(tag.rawValue)
+                            meta.refreshSkinUnlocks()
+                            meta.save()
                         }
-                        if tower.rollRandomEvent() {
+                        if Float.random(in: 0..<1) < 0.40 {
+                            tower.rollRandomEvent()
                             screen = .towerEvent
                         } else {
                             tower.floor += 1
@@ -1667,13 +1668,19 @@ final class GameView: UIView, LanMatchManagerListener, CatAiActions, CardBattleL
 
             if screen == .towerEvent {
                 if btnEventAccept.contains(pt) {
-                    tower.applyEvent(accept: true, player: p1)
+                    if tower.currentEvent == .gambleFish {
+                        p1.aura = max(1, p1.aura * 0.70)
+                        tower.forbiddenCardReady = true
+                    } else {
+                        tower.redPactDmgBuff = true
+                        tower.forbidGuardNextFloor = true
+                        tower.extraBlessingPending = true
+                    }
                     tower.floor += 1
                     setupMatch(stage: (tower.floor - 1) % 5, gameMode: .tower)
                     screen = .playing
                     audio.playParry()
                 } else if btnEventDecline.contains(pt) {
-                    tower.applyEvent(accept: false, player: p1)
                     tower.floor += 1
                     setupMatch(stage: (tower.floor - 1) % 5, gameMode: .tower)
                     screen = .playing
@@ -1750,7 +1757,7 @@ final class GameView: UIView, LanMatchManagerListener, CatAiActions, CardBattleL
                         if cardHud.getDraftCardRect(idx: di, w: w, h: h).contains(pt) {
                             if cardEngine.pickDraftChoice(di) {
                                 audio.playParry()
-                                spawnSparks(x: w * 0.5, y: h * 0.5, count: 22, color: HudRenderer.colAmber, u: u)
+                                spawnSparks(x: Float(w) * 0.5, y: Float(h) * 0.5, count: 22, color: HudRenderer.colAmber, u: u)
                             }
                             break
                         }
@@ -1955,7 +1962,7 @@ final class GameView: UIView, LanMatchManagerListener, CatAiActions, CardBattleL
                                      btnPrevChar: btnPrevCharLobby, btnNextChar: btnNextCharLobby, selectedCat: previewCat)
         } else {
             if isCardMode {
-                cardHud.draw(c, w: w, h: h, eng: cardEngine, p1: p1, opp: enemy, btnBack: btnBack, btnMute: btnMute, muted: audio.isMuted())
+                cardHud.draw(c, w: w, h: h, eng: cardEngine, p1: p1, opp: enemy, btnBack: btnBack, btnMute: btnMute, muted: audio.isMuted)
                 if cardEngine.draftActive {
                     cardHud.drawDraftOverlay(c, w: w, h: h, eng: cardEngine)
                 } else if cardPileOverlayOpen {

@@ -88,7 +88,7 @@ final class CatAiController {
             enemy.towerCdMult *= 0.85
         }
         let effectiveStage = min(8, tier + (floor - 1) / 2 + (tier == 4 ? 2 : 0) + (enemy.towerPhase2Rage ? 3 : 0))
-        updateArcadeAi(dt: dt, stageIndex: effectiveStage, w: w, enemy: enemy, p1: p1, waves: waves, enemyHealCd: enemyHealCd, actions: actions)
+        updateArcadeAi(dt: dt, stageIndex: effectiveStage, w: Float(w), enemy: enemy, p1: p1, waves: waves, enemyHealCd: enemyHealCd, actions: actions)
         if tier == 4 && thinkTimer > 0.22 { thinkTimer = 0.22 }
     }
 
